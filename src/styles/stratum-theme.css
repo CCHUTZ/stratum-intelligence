@@ -1,0 +1,73 @@
+/* ============================================================
+   STRATUM Intelligence — Visual Identity
+   War room. Navy deep. Every pixel communicates intelligence.
+   ============================================================ */
+
+[data-variant="stratum"] {
+  --bg:           #050d1a;
+  --bg2:          #070f1e;
+  --surface:      #0a1628;
+  --surface-active: #0d1f38;
+  --border:       #1a3a6e;
+  --accent:       #4a9eff;
+  --accent-dim:   #2a6abf;
+  --green:        #00ff88;
+  --red:          #ff4444;
+  --orange:       #ffaa00;
+  --text:         #e0e8ff;
+  --text-dim:     #8899bb;
+  --font-mono:    'SF Mono', Monaco, 'Cascadia Code', monospace;
+}
+
+[data-variant="stratum"] body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+/* Header — minimal war room */
+[data-variant="stratum"] .app-header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-variant="stratum"] .pizzint-defcon,
+[data-variant="stratum"] .copy-link-btn,
+[data-variant="stratum"] .theme-toggle-btn,
+[data-variant="stratum"] .sources-btn,
+[data-variant="stratum"] .community-widget,
+[data-variant="stratum"] [class*="discussion"],
+[data-variant="stratum"] [class*="download"],
+[data-variant="stratum"] [class*="desktop-app"] {
+  display: none !important;
+}
+
+/* Panels */
+[data-variant="stratum"] .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+[data-variant="stratum"] .panel-header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Timezone bar */
+.stratum-timezones {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 2px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.stratum-timezones span { color: var(--accent); }
