@@ -1,6 +1,7 @@
 @import './rtl-overrides.css';
 @import './panels.css';
 @import './route-explorer.css';
+@import './stratum-theme.css';
 
 /* ============================================================
    Theme Colors — overridden by [data-theme="light"] below
@@ -22870,6 +22871,3 @@ body.map-width-resizing {
 .ecp-source-link:hover {
   text-decoration: underline;
 }
-
-/* STRATUM Intelligence theme */
-@import './stratum-theme.css';
