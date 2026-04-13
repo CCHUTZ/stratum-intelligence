@@ -22870,3 +22870,6 @@ body.map-width-resizing {
 .ecp-source-link:hover {
   text-decoration: underline;
 }
+
+/* STRATUM Intelligence theme */
+@import './stratum-theme.css';
