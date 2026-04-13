@@ -891,6 +891,145 @@ const COMMODITY_MOBILE_MAP_LAYERS: MapLayers = {
 };
 
 // ============================================
+// STRATUM VARIANT — Civilizational Intelligence
+// ============================================
+// Paneles sin premium lock — STRATUM gestiona
+// acceso via Clerk roles/metadata directamente.
+export const STRATUM_PANELS: Record<string, PanelConfig> = {
+  map:                    { name: 'Global Map', enabled: true, priority: 1 },
+  'gdelt-intel':          { name: '🔴 Critical Alerts', enabled: true, priority: 1 },
+  'chat-analyst':         { name: '◈ STRATUM Analysis', enabled: true, priority: 1 },
+  'cross-source-signals': { name: '⚡ Cross-Source Signals', enabled: true, priority: 1 },
+  'supply-chain':         { name: '🚢 Supply Chain Intel', enabled: true, priority: 2 },
+  'gold-intelligence':    { name: '💎 Precious Metals', enabled: true, priority: 2 },
+  'telegram-intel':       { name: '📡 Telegram Feed', enabled: true, priority: 2 },
+  'macro-signals':        { name: '📊 Macro Signals', enabled: true, priority: 2 },
+  'country-deep-dive':    { name: '🌍 Country Deep Dive', enabled: true, priority: 2 },
+  'regional-intelligence-board': { name: '🗺️ Regional Intel', enabled: true, priority: 2 },
+};
+
+const STRATUM_MAP_LAYERS: MapLayers = {
+  iranAttacks: true,
+  gpsJamming: true,
+  satellites: true,
+  conflicts: true,
+  bases: true,
+  cables: true,
+  pipelines: true,
+  hotspots: true,
+  ais: true,
+  nuclear: true,
+  irradiators: true,
+  radiationWatch: true,
+  sanctions: true,
+  weather: true,
+  economic: true,
+  waterways: true,
+  outages: true,
+  cyberThreats: true,
+  datacenters: true,
+  protests: true,
+  flights: true,
+  military: true,
+  natural: true,
+  spaceports: false,
+  minerals: true,
+  fires: true,
+  // Data source layers
+  ucdpEvents: true,
+  displacement: true,
+  climate: true,
+  // Tech layers (disabled in stratum variant)
+  startupHubs: false,
+  cloudRegions: false,
+  accelerators: false,
+  techHQs: false,
+  techEvents: false,
+  // Finance layers (disabled in stratum variant)
+  stockExchanges: false,
+  financialCenters: false,
+  centralBanks: false,
+  commodityHubs: false,
+  gulfInvestments: false,
+  // Happy variant layers (disabled)
+  positiveEvents: false,
+  kindness: false,
+  happiness: false,
+  speciesRecovery: false,
+  renewableInstallations: false,
+  tradeRoutes: false,
+  ciiChoropleth: true,
+  resilienceScore: true,
+  dayNight: true,
+  // Commodity layers (limited)
+  miningSites: true,
+  processingPlants: true,
+  commodityPorts: true,
+  webcams: false,
+  diseaseOutbreaks: true,
+};
+
+const STRATUM_MOBILE_MAP_LAYERS: MapLayers = {
+  gpsJamming: true,
+  satellites: true,
+  conflicts: true,
+  bases: true,
+  cables: true,
+  pipelines: true,
+  hotspots: true,
+  ais: true,
+  nuclear: true,
+  irradiators: true,
+  sanctions: true,
+  weather: true,
+  economic: true,
+  waterways: true,
+  outages: true,
+  cyberThreats: true,
+  datacenters: true,
+  protests: true,
+  flights: false,
+  military: true,
+  natural: true,
+  spaceports: false,
+  minerals: true,
+  fires: true,
+  // Data source layers
+  ucdpEvents: true,
+  displacement: true,
+  climate: true,
+  // Tech layers (disabled)
+  startupHubs: false,
+  cloudRegions: false,
+  accelerators: false,
+  techHQs: false,
+  techEvents: false,
+  // Finance layers (disabled)
+  stockExchanges: false,
+  financialCenters: false,
+  centralBanks: false,
+  commodityHubs: false,
+  gulfInvestments: false,
+  // Happy variant layers (disabled)
+  positiveEvents: false,
+  kindness: false,
+  happiness: false,
+  speciesRecovery: false,
+  renewableInstallations: false,
+  tradeRoutes: false,
+  iranAttacks: true,
+  ciiChoropleth: true,
+  resilienceScore: true,
+  dayNight: true,
+  // Commodity layers
+  miningSites: true,
+  processingPlants: true,
+  commodityPorts: true,
+  webcams: false,
+  diseaseOutbreaks: true,
+};
+
+// ============================================
 // UNIFIED PANEL REGISTRY
 // ============================================
 
@@ -900,6 +1039,7 @@ export const ALL_PANELS: Record<string, PanelConfig> = {
   ...COMMODITY_PANELS,
   ...TECH_PANELS,
   ...FINANCE_PANELS,
+  ...STRATUM_PANELS,
   ...FULL_PANELS,
 };
 
@@ -910,6 +1050,7 @@ export const VARIANT_DEFAULTS: Record<string, string[]> = {
   finance:   Object.keys(FINANCE_PANELS),
   commodity: Object.keys(COMMODITY_PANELS),
   happy:     Object.keys(HAPPY_PANELS),
+  stratum:   Object.keys(STRATUM_PANELS),
 };
 
 /**
@@ -978,25 +1119,29 @@ export const DEFAULT_PANELS: Record<string, PanelConfig> = Object.fromEntries(
   )
 );
 
-export const DEFAULT_MAP_LAYERS = SITE_VARIANT === 'happy' 
-  ? HAPPY_MAP_LAYERS 
-  : SITE_VARIANT === 'tech' 
-    ? TECH_MAP_LAYERS 
-    : SITE_VARIANT === 'finance' 
-      ? FINANCE_MAP_LAYERS 
-      : SITE_VARIANT === 'commodity'
-        ? COMMODITY_MAP_LAYERS
-        : FULL_MAP_LAYERS;
+export const DEFAULT_MAP_LAYERS = SITE_VARIANT === 'stratum'
+  ? STRATUM_MAP_LAYERS
+  : SITE_VARIANT === 'happy'
+    ? HAPPY_MAP_LAYERS
+    : SITE_VARIANT === 'tech'
+      ? TECH_MAP_LAYERS
+      : SITE_VARIANT === 'finance'
+        ? FINANCE_MAP_LAYERS
+        : SITE_VARIANT === 'commodity'
+          ? COMMODITY_MAP_LAYERS
+          : FULL_MAP_LAYERS;
 
-export const MOBILE_DEFAULT_MAP_LAYERS = SITE_VARIANT === 'happy' 
-  ? HAPPY_MOBILE_MAP_LAYERS 
-  : SITE_VARIANT === 'tech' 
-    ? TECH_MOBILE_MAP_LAYERS 
-    : SITE_VARIANT === 'finance' 
-      ? FINANCE_MOBILE_MAP_LAYERS 
-      : SITE_VARIANT === 'commodity'
-        ? COMMODITY_MOBILE_MAP_LAYERS
-        : FULL_MOBILE_MAP_LAYERS;
+export const MOBILE_DEFAULT_MAP_LAYERS = SITE_VARIANT === 'stratum'
+  ? STRATUM_MOBILE_MAP_LAYERS
+  : SITE_VARIANT === 'happy'
+    ? HAPPY_MOBILE_MAP_LAYERS
+    : SITE_VARIANT === 'tech'
+      ? TECH_MOBILE_MAP_LAYERS
+      : SITE_VARIANT === 'finance'
+        ? FINANCE_MOBILE_MAP_LAYERS
+        : SITE_VARIANT === 'commodity'
+          ? COMMODITY_MOBILE_MAP_LAYERS
+          : FULL_MOBILE_MAP_LAYERS;
 
 /** Maps map-layer toggle keys to their data-freshness source IDs (single source of truth). */
 export const LAYER_TO_SOURCE: Partial<Record<keyof MapLayers, DataSourceId[]>> = {
