@@ -5,8 +5,17 @@ import DOMPurify from 'dompurify';
 import { postProcessAnalystHtml } from '@/utils/analyst-markdown';
 import { premiumFetch } from '@/services/premium-fetch';
 import { h, replaceChildren } from '@/utils/dom-utils';
+import { SITE_VARIANT } from '@/config/variant';
 
-const API_URL = '/api/chat-analyst';
+const STRATUM_QUICK_ACTIONS: QuickAction[] = [
+  { label: 'Pattern',  icon: '🔍', query: 'What historical civilizational pattern does the current situation follow?' },
+  { label: 'Mexico',   icon: '🇲🇽', query: 'Analyze current Mexico situation through civilizational lenses' },
+  { label: 'Israel',   icon: '🇮🇱', query: 'Israel civilizational dynamics and current indicators' },
+  { label: 'India',    icon: '🇮🇳', query: 'Hindutva project current state and observable indicators' },
+  { label: 'Jihad',    icon: '🌐', query: 'Global jihad pattern observable indicators this week' },
+];
+
+const API_URL = SITE_VARIANT === 'stratum' ? '/api/stratum-analyst' : '/api/chat-analyst';
 const MAX_HISTORY = 20;
 
 interface QuickAction {
@@ -15,13 +24,15 @@ interface QuickAction {
   query: string;
 }
 
-const QUICK_ACTIONS: QuickAction[] = [
+const WORLD_MONITOR_QUICK_ACTIONS: QuickAction[] = [
   { label: 'Situation',  icon: '🌍', query: "Summarize today's geopolitical situation" },
   { label: 'Markets',    icon: '📈', query: 'Key market moves, macro signals, and commodity moves today' },
   { label: 'Conflicts',  icon: '⚔️',  query: 'Top active conflicts and military developments' },
   { label: 'Forecasts',  icon: '🔮', query: 'Active forecasts and prediction market outlook' },
   { label: 'Risk',       icon: '⚠️',  query: 'Highest risk countries and instability hotspots' },
 ];
+
+const QUICK_ACTIONS: QuickAction[] = SITE_VARIANT === 'stratum' ? STRATUM_QUICK_ACTIONS : WORLD_MONITOR_QUICK_ACTIONS;
 
 const DOMAINS = [
   { id: 'all', label: 'All' },
