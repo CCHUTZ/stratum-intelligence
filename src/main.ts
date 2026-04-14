@@ -465,6 +465,7 @@ import { loadDesktopSecrets } from '@/services/runtime-config';
 import { applyStoredTheme } from '@/utils/theme-manager';
 import { applyFont } from '@/services/font-settings';
 import { SITE_VARIANT } from '@/config/variant';
+import { getActiveProfile, renderProfileSelector } from '@/components/stratum/ProfileSelector';
 import { clearChunkReloadGuard, installChunkReloadGuard } from '@/bootstrap/chunk-reload';
 import { installSwUpdateHandler } from '@/bootstrap/sw-update';
 
@@ -533,6 +534,15 @@ if (urlParams.get('settings') === '1') {
     .init()
     .then(() => {
       clearChunkReloadGuard(chunkReloadStorageKey);
+      // Show STRATUM profile selector if variant is stratum and no profile selected
+      if (SITE_VARIANT === 'stratum' && !getActiveProfile()) {
+        document.body.appendChild(
+          renderProfileSelector((profile) => {
+            console.log('[STRATUM] Profile selected:', profile);
+            // Future: reconfigurar paneles según perfil
+          })
+        );
+      }
     })
     .catch(console.error);
 }
