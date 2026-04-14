@@ -71,3 +71,13 @@
 }
 
 .stratum-timezones span { color: var(--accent); }
+
+/* Hide worldmonitor-specific UI in STRATUM variant */
+[data-variant="stratum"] .credit-link,
+[data-variant="stratum"] .github-link,
+[data-variant="stratum"] a[href*="worldmonitor.app"],
+[data-variant="stratum"] a[href*="github.com/koala73"],
+[data-variant="stratum"] [class*="world-monitor"],
+[data-variant="stratum"] [class*="worldmonitor"] {
+  display: none !important;
+}
