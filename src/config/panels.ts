@@ -901,6 +901,7 @@ export const STRATUM_PANELS: Record<string, PanelConfig> = {
   'chat-analyst':         { name: '◈ STRATUM Analysis', enabled: true, priority: 1 },
   'cross-source-signals': { name: '⚡ Cross-Source Signals', enabled: true, priority: 1 },
   'stratum-scoring':      { name: '📊 Civilizational Scoring', enabled: true, priority: 1 },
+  'stratum-journal':      { name: '📓 Intelligence Journal', enabled: true, priority: 1 },
   'supply-chain':         { name: '🚢 Supply Chain Intel', enabled: true, priority: 2 },
   'gold-intelligence':    { name: '💎 Precious Metals', enabled: true, priority: 2 },
   'telegram-intel':       { name: '📡 Telegram Feed', enabled: true, priority: 2 },
